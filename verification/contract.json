@@ -1,0 +1,8 @@
+{
+  "scope": "独立 RESP2 连接的 GET，区分缺失、空值与协议错误，读取受预算限制。未实现批处理和持久化。",
+  "domain": "长度与预算各 0 至 7，以及截断结尾。",
+  "mutant": [
+    "    let n, valid = parse_int(size); if !valid || n < 0 || n > limit { return -1; }",
+    "    let n, valid = parse_int(size); if !valid || n < 0 || n >= limit { return -1; }"
+  ]
+}
