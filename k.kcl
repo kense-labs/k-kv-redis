@@ -1,6 +1,6 @@
 package {
     name = "kv_redis"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0621 K 缓存客户端 (数据与存储 / 键值存储)"

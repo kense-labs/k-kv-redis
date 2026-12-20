@@ -12,5 +12,7 @@ fn main() {
         assert(net::write(peer, reply) == reply.len); let n = kv_redis::get_value(c, "key", 1, out);
         assert(n == (if reply[1] == '-' { 0 } else { 1 })); var req: u8[>..] = []; assert(net::read(peer, req, 64) > 0 && ends_with(req, "$3\r\nkey\r\n")); }
     assert(out[..] == "x");
+    var flood = str("$"); for i in 40 { flood.push(49); }
+    assert(net::write(peer, flood) == flood.len && kv_redis::get_value(c, "key", 1, out) == -1);
     print("E2E OK");
 }
